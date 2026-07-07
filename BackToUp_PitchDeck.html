@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Back to Up — Plano de Negócio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0D0D14;
+  --bg1:     #13131C;
+  --bg2:     #1A1A26;
+  --bg3:     #212130;
+  --border:  rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --purple:  #7B6EF6;
+  --purple2: #A599FF;
+  --pdim:    rgba(123,110,246,0.13);
+  --gold:    #C9963A;
+  --gold2:   #E5B55A;
+  --gdim:    rgba(201,150,58,0.13);
+  --text:    #DEDAD8;
+  --muted:   #918DAA;
+  --dim:     #5C5876;
+  --green:   #5ECB8A;
+  --red:     #E07070;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 18px 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .3s, border-color .3s;
+  border-bottom: 1px solid transparent;
+}
+nav.scrolled {
+  background: rgba(13,13,20,.94);
+  border-bottom-color: var(--border);
+  backdrop-filter: blur(18px);
+}
+.logo {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: .06em;
+  text-decoration: none;
+  color: var(--text);
+}
+.logo em { color: var(--gold2); font-style: normal; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 13px; letter-spacing: .06em;
+  color: var(--muted); text-decoration: none;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-btn {
+  font-size: 13px; letter-spacing: .06em;
+  color: var(--gold2);
+  border: 1px solid rgba(229,181,90,.28);
+  padding: 8px 22px; border-radius: 3px;
+  text-decoration: none;
+  transition: all .2s;
+}
+.nav-btn:hover { background: var(--gdim); border-color: var(--gold2); }
+
+/* ── LAYOUT ── */
+.wrap  { max-width: 1100px; margin: 0 auto; padding: 100px 64px; }
+.wide  { max-width: none; }
+.slim  { max-width: 700px; }
+
+/* ── EYEBROW ── */
+.ey {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold2);
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 22px;
+}
+.ey::before { content:''; width:20px; height:1px; background:var(--gold2); }
+
+/* ── HEADINGS ── */
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  color: #EEEAE6;
+  margin-bottom: 18px;
+}
+h2 i { font-style: italic; color: var(--purple2); }
+h2 .g { color: var(--gold2); }
+h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 17px; font-weight: 500;
+  color: #DEDAD8;
+  margin-bottom: 8px;
+}
+p { color: var(--muted); font-size: 15px; line-height: 1.8; }
+
+/* ── DIVIDER ── */
+.hr { border: none; height: 1px; background: var(--border); margin: 0 64px; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 64px 0;
+  position: relative; overflow: hidden;
+}
+.hero-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 75% 40%, rgba(123,110,246,.07) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 40% at 20% 70%, rgba(201,150,58,.04) 0%, transparent 60%);
+}
+.hero-inner { max-width: 860px; position: relative; z-index: 2; }
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 9px;
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 6px 16px 6px 10px;
+  font-size: 12px; letter-spacing: .08em;
+  color: var(--muted);
+  margin-bottom: 48px;
+}
+.hero-dot { width:7px; height:7px; border-radius:50%; background:var(--gold2); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(54px, 7.5vw, 102px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.03em;
+  color: #EEEAE6;
+  margin-bottom: 0;
+}
+h1 i  { font-style: italic; color: var(--purple2); }
+h1 .g { color: var(--gold2); }
+
+.hero-desc {
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 520px;
+  margin: 36px 0 52px;
+  font-weight: 300;
+}
+.btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-p {
+  background: var(--purple);
+  color: #fff; border: none;
+  padding: 14px 30px; border-radius: 3px;
+  font-size: 14px; font-weight: 500; letter-spacing: .04em;
+  text-decoration: none;
+  transition: all .2s; display: inline-block;
+}
+.btn-p:hover { background: var(--purple2); transform: translateY(-1px); }
+.btn-g {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border2);
+  padding: 14px 30px; border-radius: 3px;
+  font-size: 14px; font-weight: 400; letter-spacing: .04em;
+  text-decoration: none;
+  transition: all .2s; display: inline-block;
+}
+.btn-g:hover { color: var(--text); border-color: rgba(255,255,255,.25); }
+
+/* STATS BAR */
+.stats {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px; background: var(--border);
+  border-top: 1px solid var(--border);
+  margin-top: 100px;
+}
+.stat { background: var(--bg); padding: 40px 44px; }
+.stat:hover { background: var(--bg1); }
+.stat-n {
+  font-family: 'Fraunces', serif;
+  font-size: 44px; font-weight: 900;
+  line-height: 1; color: #EEEAE6;
+  margin-bottom: 10px;
+}
+.stat-n sup { font-size: 22px; color: var(--gold2); vertical-align: super; }
+.stat-n sub { font-size: 20px; color: var(--gold2); }
+.stat-l { font-size: 13px; color: var(--dim); line-height: 1.55; }
+
+/* ── PROBLEMA ── */
+.prob-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; margin-top: 56px; align-items: start;
+}
+.lead-txt {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(17px, 2vw, 22px);
+  color: var(--text);
+  line-height: 1.7; font-weight: 300;
+}
+.lead-txt strong { color: var(--gold2); font-weight: 500; }
+
+.pains { display: flex; flex-direction: column; gap: 12px; }
+.pain {
+  display: flex; gap: 18px; align-items: flex-start;
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 22px 24px;
+  transition: border-color .2s;
+}
+.pain:hover { border-color: rgba(229,181,90,.18); }
+.pain-ico { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.pain-t { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.pain-t strong { color: var(--text); display: block; margin-bottom: 3px; font-weight: 500; font-size: 15px; }
+
+/* ── SOLUÇÃO ── */
+.sol-bg { background: var(--bg1); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.sol-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 72px; margin-top: 56px; align-items: start;
+}
+.features { display: flex; flex-direction: column; }
+.feat {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 36px 1fr;
+  gap: 20px; align-items: start;
+  transition: all .2s;
+}
+.feat:first-child { border-top: 1px solid var(--border); }
+.feat:hover .fn { color: var(--gold2); }
+.fn {
+  font-size: 11px; font-weight: 500; letter-spacing: .12em;
+  color: var(--dim); margin-top: 4px; transition: color .2s;
+}
+.feat h3 { font-size: 15px; margin-bottom: 5px; }
+.feat p { font-size: 14px; }
+
+.prod-cards { display: flex; flex-direction: column; gap: 18px; }
+.pc {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 28px 30px; position: relative; overflow: hidden;
+}
+.pc::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: var(--purple);
+}
+.pc.gd::after { background: var(--gold2); }
+.pc-tag { font-size: 11px; letter-spacing: .12em; color: var(--dim); margin-bottom: 10px; }
+.pc-name { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 900; color: #EEEAE6; margin-bottom: 10px; }
+.pc-desc { font-size: 14px; color: var(--muted); line-height: 1.75; margin-bottom: 18px; }
+.specs { display: flex; gap: 22px; flex-wrap: wrap; }
+.sp { font-size: 12px; color: var(--dim); }
+.sp strong { color: var(--purple2); display: block; font-size: 15px; margin-bottom: 2px; }
+.pc.gd .sp strong { color: var(--gold2); }
+
+/* ── MERCADO ── */
+.mkt-nums {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 6px;
+  overflow: hidden; margin: 56px 0;
+}
+.mn { background: var(--bg1); padding: 48px 40px; }
+.mn:hover { background: var(--bg2); }
+.mn-big {
+  font-family: 'Fraunces', serif;
+  font-size: 56px; font-weight: 900; line-height: 1;
+  color: #EEEAE6; margin-bottom: 14px;
+}
+.mn-big em { font-style: normal; color: var(--gold2); }
+.mn-lbl { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.mn-sub { font-size: 12px; color: var(--dim); margin-top: 6px; }
+
+.chs { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 16px; }
+.ch {
+  background: var(--bg1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 28px 26px;
+  transition: border-color .2s, transform .2s;
+}
+.ch:hover { border-color: rgba(123,110,246,.28); transform: translateY(-2px); }
+.ch-ico { font-size: 26px; margin-bottom: 16px; }
+.ch h3 { font-size: 15px; margin-bottom: 8px; }
+.ch p { font-size: 13px; }
+.ch-tag {
+  display: inline-block; margin-top: 14px;
+  font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 3px;
+  background: var(--pdim); color: var(--purple2);
+}
+
+/* ── FINANCEIRO ── */
+.fin-bg { background: var(--bg1); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.fin-grid {
+  display: grid; grid-template-columns: 1fr 1.5fr;
+  gap: 64px; margin-top: 56px; align-items: start;
+}
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.kpi {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 22px 24px;
+}
+.kpi-v {
+  font-family: 'Fraunces', serif;
+  font-size: 30px; font-weight: 900;
+  color: #EEEAE6; line-height: 1; margin-bottom: 8px;
+}
+.kpi-v em { font-style: normal; font-size: 16px; color: var(--gold2); }
+.kpi-l { font-size: 12px; color: var(--dim); line-height: 1.5; }
+
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--dim); padding: 12px 16px; text-align: left;
+  border-bottom: 1px solid var(--border2);
+}
+tbody td {
+  padding: 15px 16px; font-size: 14px;
+  color: var(--muted); border-bottom: 1px solid var(--border);
+  vertical-align: middle; line-height: 1.5;
+}
+tbody td:first-child { color: var(--text); font-weight: 400; }
+tbody tr:last-child td { border-bottom: none; color: var(--text); font-weight: 500; }
+tbody tr:last-child td:first-child { color: #EEEAE6; }
+.pos { color: var(--green) !important; }
+.neg { color: var(--red) !important; }
+.hl td { background: rgba(123,110,246,.07); }
+.note { font-size: 12px; color: var(--dim); line-height: 1.65; margin-top: 16px; }
+
+/* ── PLANOS ── */
+.plans {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 8px;
+  overflow: hidden; margin-top: 56px;
+}
+.pl { background: var(--bg1); padding: 40px 28px; position: relative; }
+.pl.ft { background: var(--bg2); }
+.pl.ft::before {
+  content: 'MAIS POPULAR';
+  position: absolute; top: 14px; right: 14px;
+  font-size: 9px; letter-spacing: .15em;
+  color: var(--gold2); border: 1px solid rgba(229,181,90,.3);
+  padding: 3px 8px; border-radius: 2px;
+}
+.pl-type { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--dim); margin-bottom: 20px; }
+.pl-price {
+  font-family: 'Fraunces', serif;
+  font-size: 42px; font-weight: 900; line-height: 1;
+  color: #EEEAE6; margin-bottom: 6px;
+}
+.pl-price sup { font-size: 18px; color: var(--gold2); vertical-align: super; }
+.pl-price span { font-family: 'DM Sans'; font-size: 13px; color: var(--dim); font-weight: 300; }
+.pl-prod { font-size: 12px; color: var(--purple2); margin: 14px 0 22px; }
+.pl ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.pl li { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; line-height: 1.55; }
+.pl li::before { content: '–'; color: var(--dim); flex-shrink: 0; }
+
+/* ── ROADMAP ── */
+.rm {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 0; margin-top: 56px; position: relative;
+}
+.rm::before {
+  content: ''; position: absolute;
+  top: 22px; left: 22px; right: 22px; height: 1px;
+  background: var(--border2);
+}
+.ph { padding-right: 28px; }
+.ph-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--border2); border: 2px solid var(--bg);
+  margin-bottom: 28px; position: relative; z-index: 2;
+}
+.ph-dot.on { background: var(--purple); box-shadow: 0 0 14px rgba(123,110,246,.5); }
+.ph-dot.gl { background: var(--gold2); box-shadow: 0 0 14px rgba(229,181,90,.4); }
+.ph-per { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+.ph h3 { font-size: 15px; margin-bottom: 12px; }
+.ph ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.ph li { font-size: 13px; color: var(--muted); padding-left: 14px; position: relative; line-height: 1.55; }
+.ph li::before { content: '·'; position: absolute; left: 0; color: var(--purple2); }
+
+/* ── CTA ── */
+.cta-bg {
+  background: var(--bg1); border-top: 1px solid var(--border);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-bg::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 640px; height: 640px;
+  background: radial-gradient(circle, rgba(123,110,246,.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cta-inner { max-width: 600px; margin: 0 auto; position: relative; z-index: 2; }
+.cta-inner p { font-size: 17px; line-height: 1.75; margin-bottom: 44px; }
+
+.cg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 44px; text-align: left; }
+.ci {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 20px 22px;
+}
+.ci-l { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+.ci-v { font-size: 15px; color: var(--text); font-weight: 400; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 36px 64px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer p { font-size: 12px; color: var(--dim); margin: 0; }
+
+/* ── REVEAL ── */
+.rv { opacity: 0; transform: translateY(20px); transition: opacity .55s, transform .55s; }
+.rv.in { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  nav { padding: 16px 28px; }
+  .nav-links { display: none; }
+  .wrap { padding: 72px 28px; }
+  .hr { margin: 0 28px; }
+  footer { padding: 28px; flex-direction: column; gap: 10px; text-align: center; }
+  h1 { font-size: 48px; }
+  h2 { font-size: 36px; }
+  .stats, .mkt-nums, .plans { grid-template-columns: 1fr 1fr; }
+  .prob-grid, .sol-grid, .fin-grid { grid-template-columns: 1fr; gap: 36px; }
+  .chs, .rm { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rm::before { display: none; }
+  .kpis { grid-template-columns: 1fr; }
+  .cg { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; }
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="logo" href="#">BACK <em>TO</em> UP</a>
+  <ul class="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#solucao">Solução</a></li>
+    <li><a href="#mercado">Mercado</a></li>
+    <li><a href="#financeiro">Financeiro</a></li>
+    <li><a href="#planos">Planos</a></li>
+  </ul>
+  <a class="nav-btn" href="#contato">Contato</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero wide">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-pill">
+      <span class="hero-dot"></span>
+      Plano de Negócio · Série Semente · 2025
+    </div>
+    <h1>
+      Devolver<br>
+      <i>movimento</i><br>
+      é devolver <span class="g">vida.</span>
+    </h1>
+    <p class="hero-desc">
+      Back to Up é a primeira empresa de locação de exoesqueletos com foco em mobilidade sênior em Belo Horizonte — um mercado de 330 mil pessoas e zero concorrentes diretos.
+    </p>
+    <div class="btns">
+      <a href="#financeiro" class="btn-p">Ver projeções financeiras</a>
+      <a href="#contato" class="btn-g">Falar com o fundador</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat rv">
+      <div class="stat-n">330<sub>mil</sub></div>
+      <div class="stat-l">pessoas na RMBH com limitação de mobilidade</div>
+    </div>
+    <div class="stat rv">
+      <div class="stat-n">R$<sup style="font-size:26px;color:var(--gold2)">0</sup></div>
+      <div class="stat-l">em concorrência direta no segmento sênior em BH</div>
+    </div>
+    <div class="stat rv">
+      <div class="stat-n">18<sub>meses</sub></div>
+      <div class="stat-l">payback estimado por unidade locada</div>
+    </div>
+    <div class="stat rv">
+      <div class="stat-n">60<sub>%</sub></div>
+      <div class="stat-l">margem bruta alvo após escala do parque</div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="wrap">
+    <div class="ey rv">O problema</div>
+    <h2 class="rv">Uma população que cresce.<br><i>Uma solução que não existe.</i></h2>
+    <div class="prob-grid">
+      <div class="rv">
+        <p class="lead-txt">
+          BH e região metropolitana têm <strong>mais de 18% da população acima de 60 anos</strong> — acima da média nacional. Esse número cresce todo ano.
+        </p>
+        <br>
+        <p class="lead-txt">
+          Com ele crescem as limitações de locomoção, a dependência de terceiros e a perda de qualidade de vida.
+        </p>
+        <br>
+        <p class="lead-txt">
+          Exoesqueletos existem no mercado global há anos. No Brasil, <strong>nenhuma empresa os oferece em locação acessível para o público sênior.</strong> O mercado está aberto.
+        </p>
+      </div>
+      <div class="pains rv">
+        <div class="pain">
+          <span class="pain-ico">🦵</span>
+          <div class="pain-t">
+            <strong>Artrose e dor no joelho</strong>
+            Afeta 1 em cada 3 idosos acima de 65 anos. Limita caminhada, escadas e vida social.
+          </div>
+        </div>
+        <div class="pain">
+          <span class="pain-ico">🏥</span>
+          <div class="pain-t">
+            <strong>Pós-cirurgia sem suporte</strong>
+            Após cirurgia de joelho ou quadril, a reabilitação domiciliar não conta com equipamento adequado.
+          </div>
+        </div>
+        <div class="pain">
+          <span class="pain-ico">💰</span>
+          <div class="pain-t">
+            <strong>Equipamento inacessível para compra</strong>
+            Exoesqueletos custam R$ 8.000 a R$ 30.000. A locação elimina essa barreira.
+          </div>
+        </div>
+        <div class="pain">
+          <span class="pain-ico">🤝</span>
+          <div class="pain-t">
+            <strong>Sem suporte técnico local</strong>
+            Quem compra online não tem quem configure, treine e acompanhe o uso correto.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- SOLUÇÃO -->
+<div class="sol-bg wide" id="solucao">
+  <div class="wrap">
+    <div class="ey rv">A solução</div>
+    <h2 class="rv">Não vendemos equipamento.<br><i>Vendemos autonomia.</i></h2>
+    <div class="sol-grid">
+      <div class="features rv">
+        <div class="feat">
+          <span class="fn">01</span>
+          <div>
+            <h3>Locação com contratos flexíveis</h3>
+            <p>Mensal sem fidelidade, trimestral com desconto ou por evento. O cliente escolhe o que faz sentido para o seu momento de vida.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <span class="fn">02</span>
+          <div>
+            <h3>Entrega e configuração em domicílio</h3>
+            <p>Técnico vai até o cliente, ajusta o equipamento ao corpo, treina o uso seguro e orienta o familiar. 40 minutos que mudam a experiência.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <span class="fn">03</span>
+          <div>
+            <h3>Suporte contínuo via WhatsApp</h3>
+            <p>Dúvidas, ajustes e manutenção preventiva estão inclusos. O cliente nunca fica sozinho com o equipamento.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <span class="fn">04</span>
+          <div>
+            <h3>Canal via clínicas de fisioterapia</h3>
+            <p>Parceria com fisioterapeutas de BH. Indicação qualificada, comissão de 10%, comodato de demonstração. Menor CAC, maior conversão.</p>
+          </div>
+        </div>
+      </div>
+      <div class="prod-cards rv">
+        <div class="pc">
+          <div class="pc-tag">Produto âncora · Quadril e mobilidade geral</div>
+          <div class="pc-name">Hypershell X</div>
+          <p class="pc-desc">Exoesqueleto motorizado de quadril com IA adaptativa. 800W de assistência, sensores de movimento, app iOS/Android. 2 kg, vestido em 1 minuto.</p>
+          <div class="specs">
+            <div class="sp"><strong>800W</strong>Assistência máx.</div>
+            <div class="sp"><strong>2 kg</strong>Peso total</div>
+            <div class="sp"><strong>10+ h</strong>Autonomia</div>
+          </div>
+        </div>
+        <div class="pc gd">
+          <div class="pc-tag">Produto complementar · Joelho</div>
+          <div class="pc-name">Dnsys Z1</div>
+          <p class="pc-desc">Exoesqueleto motorizado de joelho. Reduz 150 kg de carga articular. Ideal para artrose, pós-cirurgia e instabilidade. 680 g por perna, IP54.</p>
+          <div class="specs">
+            <div class="sp"><strong>900W</strong>Potência</div>
+            <div class="sp"><strong>680g</strong>Por perna</div>
+            <div class="sp"><strong>−150kg</strong>Carga no joelho</div>
+          </div>
+        </div>
+        <div style="background:var(--pdim);border:1px solid rgba(123,110,246,.18);border-radius:8px;padding:22px 26px;">
+          <div class="pc-tag" style="color:var(--purple2);">Kit premium · Uso combinado</div>
+          <p style="font-size:14px;color:var(--muted);line-height:1.75;">Hypershell X + Dnsys Z1 podem ser usados juntos para suporte quadril-joelho simultâneo. Ticket médio <strong style="color:var(--text)">R$ 1.390/mês.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MERCADO -->
+<section id="mercado">
+  <div class="wrap">
+    <div class="ey rv">Mercado</div>
+    <h2 class="rv">BH: o laboratório perfeito<br>para escalar o Brasil.</h2>
+    <div class="mkt-nums rv">
+      <div class="mn">
+        <div class="mn-big">6,1<em>mi</em></div>
+        <div class="mn-lbl">habitantes na RMBH</div>
+        <div class="mn-sub">34 municípios + capital</div>
+      </div>
+      <div class="mn">
+        <div class="mn-big">+18<em>%</em></div>
+        <div class="mn-lbl">população acima de 60 anos em BH</div>
+        <div class="mn-sub">Acima da média nacional de 15,6%</div>
+      </div>
+      <div class="mn">
+        <div class="mn-big">R$<em>0</em></div>
+        <div class="mn-lbl">em receita de concorrentes diretos</div>
+        <div class="mn-sub">No segmento sênior · Belo Horizonte</div>
+      </div>
+    </div>
+    <div class="chs rv">
+      <div class="ch">
+        <div class="ch-ico">👤</div>
+        <h3>Direto ao consumidor</h3>
+        <p>Família contrata via indicação médica, site ou WhatsApp. Maior ticket, relacionamento de longo prazo.</p>
+        <span class="ch-tag">B2C · Alta margem</span>
+      </div>
+      <div class="ch">
+        <div class="ch-ico">🏥</div>
+        <h3>Clínicas de fisioterapia</h3>
+        <p>Fisioterapeuta indica ao paciente. Comissão de 10% sobre mensalidade ativa. CAC próximo de zero.</p>
+        <span class="ch-tag">B2B2C · Canal primário</span>
+      </div>
+      <div class="ch">
+        <div class="ch-ico">🏠</div>
+        <h3>ILPIs e casas de repouso</h3>
+        <p>BH tem 200+ instituições registradas. Contrato institucional cobre múltiplos residentes com 1 negociação.</p>
+        <span class="ch-tag">B2B · Volume</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- FINANCEIRO -->
+<div class="fin-bg wide" id="financeiro">
+  <div class="wrap">
+    <div class="ey rv">Projeções financeiras</div>
+    <h2 class="rv">De zero a R$ 454 mil<br><i>em receita no ano 3.</i></h2>
+    <div class="fin-grid">
+      <div class="kpis rv">
+        <div class="kpi">
+          <div class="kpi-v">R$ 200–350<em>k</em></div>
+          <div class="kpi-l">Investimento inicial necessário</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-v">12–18<em>m</em></div>
+          <div class="kpi-l">Break-even estimado</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-v">60–70<em>%</em></div>
+          <div class="kpi-l">Margem bruta alvo</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-v">18–36<em>m</em></div>
+          <div class="kpi-l">LTV médio por cliente</div>
+        </div>
+        <div class="kpi" style="grid-column:span 2;">
+          <div class="kpi-v">R$ 890<em>/mês</em></div>
+          <div class="kpi-l">Ticket médio — plano Hypershell X mensal</div>
+        </div>
+      </div>
+      <div class="rv">
+        <table>
+          <thead>
+            <tr>
+              <th>Indicador</th>
+              <th>Ano 1</th>
+              <th>Ano 2</th>
+              <th>Ano 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Parque (unidades)</td><td>8</td><td>20</td><td>45</td></tr>
+            <tr><td>Clientes ativos</td><td>6</td><td>16</td><td>36</td></tr>
+            <tr><td>Ticket médio mensal</td><td>R$ 890</td><td>R$ 950</td><td>R$ 1.050</td></tr>
+            <tr><td>Receita bruta</td><td>R$ 64k</td><td>R$ 182k</td><td>R$ 454k</td></tr>
+            <tr><td>Custo parque + manutenção</td><td>R$ 180k</td><td>R$ 80k</td><td>R$ 120k</td></tr>
+            <tr><td>Despesas operacionais</td><td>R$ 60k</td><td>R$ 90k</td><td>R$ 130k</td></tr>
+            <tr class="hl"><td>EBITDA</td><td class="neg">− R$ 176k</td><td class="pos">+ R$ 12k</td><td class="pos">+ R$ 204k</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Premissas: 75% de ocupação no Ano 1, 85% no Ano 2. Câmbio R$ 5,90/USD. Custo de parque concentrado no Ano 1. Reinvestimento do lucro do Ano 2 para expansão no Ano 3.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANOS -->
+<section id="planos">
+  <div class="wrap">
+    <div class="ey rv">Planos de locação</div>
+    <h2 class="rv">Flexibilidade para cada<br><i>momento de vida.</i></h2>
+    <div class="plans rv">
+      <div class="pl">
+        <div class="pl-type">Mensal</div>
+        <div class="pl-price"><sup>R$</sup>890<span>/mês</span></div>
+        <div class="pl-prod">Hypershell X</div>
+        <ul>
+          <li>Sem fidelidade</li>
+          <li>Cancelamento com 15 dias de aviso</li>
+          <li>Entrega e configuração em domicílio</li>
+          <li>Suporte WhatsApp incluso</li>
+        </ul>
+      </div>
+      <div class="pl ft">
+        <div class="pl-type">Trimestral</div>
+        <div class="pl-price"><sup>R$</sup>756<span>/mês</span></div>
+        <div class="pl-prod">Hypershell X · 15% desconto</div>
+        <ul>
+          <li>Fidelidade de 3 meses</li>
+          <li>Troca de equipamento inclusa</li>
+          <li>Configuração assistida</li>
+          <li>Suporte prioritário</li>
+        </ul>
+      </div>
+      <div class="pl">
+        <div class="pl-type">Anual Premium</div>
+        <div class="pl-price"><sup>R$</sup>668<span>/mês</span></div>
+        <div class="pl-prod">Hypershell X · 25% desconto</div>
+        <ul>
+          <li>Maior desconto disponível</li>
+          <li>Seguro de equipamento incluso</li>
+          <li>Upgrade garantido em novos modelos</li>
+          <li>Visita técnica trimestral</li>
+        </ul>
+      </div>
+      <div class="pl">
+        <div class="pl-type">Uso Pontual</div>
+        <div class="pl-price"><sup>R$</sup>120<span>/dia</span></div>
+        <div class="pl-prod">Hypershell X · mín. 3 dias</div>
+        <ul>
+          <li>Viagens, festas e eventos</li>
+          <li>Sem compromisso fixo</li>
+          <li>Entrega e retirada inclusa</li>
+          <li>Ideal para experimentação</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="ey rv">Roadmap</div>
+    <h2 class="rv">Quatro fases.<br><i>36 meses para escala nacional.</i></h2>
+    <div class="rm rv">
+      <div class="ph">
+        <div class="ph-dot on"></div>
+        <div class="ph-per">Meses 1–3</div>
+        <h3>Fundação</h3>
+        <ul>
+          <li>Abertura do CNPJ</li>
+          <li>Importação do 1º lote (8 un.)</li>
+          <li>Site e marca Back to Up</li>
+          <li>Contratos e protocolo de entrega</li>
+        </ul>
+      </div>
+      <div class="ph">
+        <div class="ph-dot on"></div>
+        <div class="ph-per">Meses 4–9</div>
+        <h3>Primeiros clientes</h3>
+        <ul>
+          <li>3 clínicas parceiras em BH</li>
+          <li>Demonstrações gratuitas de 7 dias</li>
+          <li>2 ILPIs em contrato piloto</li>
+          <li>Cases e depoimentos reais</li>
+        </ul>
+      </div>
+      <div class="ph">
+        <div class="ph-dot"></div>
+        <div class="ph-per">Meses 10–18</div>
+        <h3>Escala BH</h3>
+        <ul>
+          <li>Parque de 20–30 unidades</li>
+          <li>Programa de indicação ativo</li>
+          <li>Técnico de suporte fixo</li>
+          <li>Negociação com planos de saúde</li>
+        </ul>
+      </div>
+      <div class="ph">
+        <div class="ph-dot gl"></div>
+        <div class="ph-per">Meses 19–36</div>
+        <h3>Expansão nacional</h3>
+        <ul>
+          <li>Sul e Nordeste do Brasil</li>
+          <li>45+ unidades no parque</li>
+          <li>Linha saúde e reabilitação</li>
+          <li>Receita acima de R$ 450k/ano</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-bg wide" id="contato">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div class="ey rv" style="justify-content:center;">Contato</div>
+      <h2 class="rv">Vamos construir<br><i>isso juntos.</i></h2>
+      <p class="rv">
+        Buscamos sócios e investidores que acreditem que tecnologia pode devolver dignidade e movimento a quem mais precisa. Se essa visão ressoa com você, queremos conversar.
+      </p>
+      <div class="btns rv" style="justify-content:center;">
+        <a href="mailto:contato@backtoup.com.br" class="btn-p">Enviar e-mail</a>
+        <a href="https://wa.me/5531900000000" class="btn-g">WhatsApp</a>
+      </div>
+      <div class="cg rv">
+        <div class="ci">
+          <div class="ci-l">E-mail</div>
+          <div class="ci-v">contato@backtoup.com.br</div>
+        </div>
+        <div class="ci">
+          <div class="ci-l">Localização</div>
+          <div class="ci-v">Belo Horizonte, Minas Gerais</div>
+        </div>
+        <div class="ci">
+          <div class="ci-l">Estágio</div>
+          <div class="ci-v">Pré-operação · Captação inicial</div>
+        </div>
+        <div class="ci">
+          <div class="ci-l">Captação alvo</div>
+          <div class="ci-v">R$ 200.000 – R$ 350.000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Back to Up Tecnologia e Mobilidade · Belo Horizonte, MG</p>
+  <p>Documento confidencial — uso restrito a investidores e sócios</p>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', scrollY > 50);
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 70);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
